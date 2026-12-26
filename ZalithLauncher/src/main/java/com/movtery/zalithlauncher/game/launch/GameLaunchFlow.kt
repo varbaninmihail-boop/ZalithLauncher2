@@ -41,6 +41,7 @@ import com.movtery.zalithlauncher.game.renderer.detectFpeEmulatorMods
 import com.movtery.zalithlauncher.game.renderer.isSfpewConfiguredFor
 import com.movtery.zalithlauncher.game.renderer.loadRenderer
 import com.movtery.zalithlauncher.game.support.lwjgl3ify.patchLwjgl3ifyIfNeeded
+import com.movtery.zalithlauncher.game.support.touch_controller.useBundledTouchController
 import com.movtery.zalithlauncher.game.version.download.BaseMinecraftDownloader
 import com.movtery.zalithlauncher.game.version.download.DownloadMode
 import com.movtery.zalithlauncher.game.version.download.MinecraftDownloader
@@ -336,7 +337,8 @@ class GameLaunchFlow(scope: CoroutineScope) {
         val mods = AllModReader(modsDir).readAllLocals()
         version.fpeEmulatorModDetected = detectFpeEmulatorMods(mods)
 
-        if (mods.any { it.id == "touchcontroller" && it.file.isEnabled() }) {
+        mods.find { it.id == "touchcontroller" && it.file.isEnabled() }?.let { mod ->
+            useBundledTouchController(mod.file)
             version.enableTouchProxy = true
         }
 

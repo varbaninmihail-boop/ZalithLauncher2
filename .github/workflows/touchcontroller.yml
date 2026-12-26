@@ -4,10 +4,6 @@ name: Build patched TouchController
 on:
   workflow_dispatch:
   workflow_call:
-  push:
-    paths:
-      - 'touchcontroller/**'
-      - '.github/workflows/touchcontroller.yml'
 
 jobs:
   mod:
@@ -23,7 +19,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: mods
-          key: touchcontroller-${{ hashFiles('launcher/touchcontroller/**', 'launcher/.github/workflows/touchcontroller.yml') }}
+          key: touchcontroller-${{ hashFiles('launcher/touchcontroller/**') }}
 
       - name: Checkout TouchController
         if: steps.cache.outputs.cache-hit != 'true'
@@ -66,7 +62,7 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         working-directory: tc
         run: |
-          bazel build --verbose_failures --config=opt //touchcontroller/fabric //touchcontroller/neoforge //touchcontroller/forge
+          bazel build --keep_going --verbose_failures --config=opt //touchcontroller/fabric //touchcontroller/neoforge //touchcontroller/forge
           mkdir -p ../mods
           for loader in fabric neoforge forge; do
             cp -L "bazel-bin/touchcontroller/$loader/$loader.jar" "../mods/TouchController-0.3.2+$loader.jar"

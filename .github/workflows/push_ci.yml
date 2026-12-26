@@ -7,7 +7,10 @@ on:
   workflow_dispatch:
 
 jobs:
+  Mod:
+    uses: ./.github/workflows/touchcontroller.yml
   Build:
+    needs: Mod
     uses: ./.github/workflows/build.yml
     with:
       variant: Debug

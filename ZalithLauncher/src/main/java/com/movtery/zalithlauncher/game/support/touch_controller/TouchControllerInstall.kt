@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.game.support.touch_controller
 
+import com.movtery.zalithlauncher.context.GlobalContext
+import com.movtery.zalithlauncher.context.copyAssetFile
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
@@ -25,9 +27,14 @@ import com.movtery.zalithlauncher.game.download.addon.quick.QuickCompatibilitySu
 import com.movtery.zalithlauncher.game.download.addon.quick.QuickDownloadRequest
 import com.movtery.zalithlauncher.game.download.addon.quick.downloadQuickForVersions
 import com.movtery.zalithlauncher.game.version.installed.Version
+import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
+import java.io.File
+import java.io.IOException
 
+private const val TAG = "TouchControllerInstall"
 private const val TOUCH_CONTROLLER_MODRINTH_ID = "U7KwGAnT"
+private const val BUNDLED_DIR = "touchcontroller"
 
 /**
  * Downloads TouchController and its required libraries into a freshly installed version.
@@ -51,4 +58,26 @@ fun installTouchController(
         versions = listOf(version),
         submitError = submitError
     )
+}
+
+/**
+ * Replaces the official mod with the bundled build of the same version, see touchcontroller/pocketcube.patch.
+ * Other versions of the mod are not touched.
+ */
+fun useBundledTouchController(mod: File) {
+    val context = GlobalContext.applicationContext
+    val asset = "$BUNDLED_DIR/${mod.name}"
+    val temp = File(mod.path + ".tmp")
+    try {
+        if (mod.name !in context.assets.list(BUNDLED_DIR).orEmpty()) return
+        val size = context.assets.open(asset).use { it.available().toLong() }
+        if (mod.length() == size) return
+
+        //A half-written jar would break the game, so the mod is swapped only once the copy is complete
+        context.copyAssetFile(fileName = asset, output = temp, overwrite = true)
+        if (!temp.renameTo(mod)) throw IOException("Failed to replace ${mod.path}")
+    } catch (e: IOException) {
+        Logger.warning(TAG, "The official TouchController is kept", e)
+        temp.delete()
+    }
 }

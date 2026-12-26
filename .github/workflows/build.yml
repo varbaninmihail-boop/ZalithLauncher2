@@ -41,6 +41,13 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Add patched TouchController
+        if: inputs.variant == 'Debug'
+        uses: actions/download-artifact@v8
+        with:
+          name: touchcontroller-mods
+          path: ZalithLauncher/src/main/assets/touchcontroller
+
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
