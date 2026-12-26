@@ -1,0 +1,253 @@
+diff --git a/touchcontroller/common/config/preset/builtin/BuiltinPresetsProviderImpl.kt b/touchcontroller/common/config/preset/builtin/BuiltinPresetsProviderImpl.kt
+index c309d12..49c175d 100644
+--- a/touchcontroller/common/config/preset/builtin/BuiltinPresetsProviderImpl.kt
++++ b/touchcontroller/common/config/preset/builtin/BuiltinPresetsProviderImpl.kt
+@@ -98,7 +98,7 @@ object BuiltinPresetsProviderImpl : BuiltinPresetsProvider {
+                         size = widget.size * key.scale,
+                         textureSet = textureSet,
+                         padding = if (isClassic) 4 else -1,
+-                        showBackwardButton = !isClassic,
++                        showBackwardButton = true,
+                     )
+                 }
+ 
+diff --git a/touchcontroller/common/gal/player/PlayerHandle.kt b/touchcontroller/common/gal/player/PlayerHandle.kt
+index d2bbc13..4f75b3f 100644
+--- a/touchcontroller/common/gal/player/PlayerHandle.kt
++++ b/touchcontroller/common/gal/player/PlayerHandle.kt
+@@ -18,6 +18,10 @@ interface PlayerHandle {
+     fun changeLookDirection(deltaYaw: Double, deltaPitch: Double)
+     var currentSelectedSlot: Int
+     fun dropSlot(index: Int)
++
++    /** Waves the arm unless a block is held, placing a block already does it */
++    fun swingUnlessPlacing()
++
+     fun getInventorySlot(index: Int): ItemStack
+     fun getInventory(): PlayerInventory
+     val isUsingItem: Boolean
+diff --git a/touchcontroller/common/layout/widget/game/View.kt b/touchcontroller/common/layout/widget/game/View.kt
+index 4f02739..75cdb85 100644
+--- a/touchcontroller/common/layout/widget/game/View.kt
++++ b/touchcontroller/common/layout/widget/game/View.kt
+@@ -62,6 +62,7 @@ fun Context.View() {
+             CrosshairTarget.Block, CrosshairTarget.Miss, null -> {
+                 // Short click on block or air: use item
+                 useKeyState.click()
++                PlayerHandleFactory.current()?.swingUnlessPlacing()
+             }
+ 
+             is CrosshairTarget.Entity -> {
+diff --git a/touchcontroller/properties.bzl b/touchcontroller/properties.bzl
+index a5c4a05..6fb536b 100644
+--- a/touchcontroller/properties.bzl
++++ b/touchcontroller/properties.bzl
+@@ -1,7 +1,7 @@
+ "Common properties in TouchController"
+ touchcontroller_version = "0.3.2"
+ touchcontroller_state = "alpha"
+-touchcontroller_description = "Bring controlling style of bedrock version to Java version!"
++touchcontroller_description = "Bring controlling style of bedrock version to Java version! Unofficial build modified for PocketCube: arm swing on tap, backward diagonals."
+ touchcontroller_license = "LGPL-3.0-or-later"
+ touchcontroller_license_link = "https://www.gnu.org/licenses/lgpl-3.0.html"
+ touchcontroller_homepage = "https://github.com/TouchController/TouchController"
+diff --git a/touchcontroller/versions/gal/player/1.20.1/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/1.20.1/PlayerHandleImpl.kt
+index 76b7efb..4f9a025 100644
+--- a/touchcontroller/versions/gal/player/1.20.1/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/1.20.1/PlayerHandleImpl.kt
+@@ -9,6 +9,7 @@ import kotlinx.collections.immutable.toPersistentList
+ import net.minecraft.client.Minecraft
+ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v1_20_1.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v1_20_1.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -38,6 +39,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             inner.drop(true)
+diff --git a/touchcontroller/versions/gal/player/1.21.1/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/1.21.1/PlayerHandleImpl.kt
+index 6f251c5..5703a6d 100644
+--- a/touchcontroller/versions/gal/player/1.21.1/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/1.21.1/PlayerHandleImpl.kt
+@@ -9,6 +9,7 @@ import kotlinx.collections.immutable.toPersistentList
+ import net.minecraft.client.Minecraft
+ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v1_21_1.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v1_21_1.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -38,6 +39,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             inner.drop(true)
+diff --git a/touchcontroller/versions/gal/player/1.21.10/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/1.21.10/PlayerHandleImpl.kt
+index 658301f..77435bb 100644
+--- a/touchcontroller/versions/gal/player/1.21.10/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/1.21.10/PlayerHandleImpl.kt
+@@ -11,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
+ import net.minecraft.world.entity.EquipmentSlot
+ import net.minecraft.world.entity.player.Inventory
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v1_21_10.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v1_21_10.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -40,6 +41,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             inner.drop(true)
+diff --git a/touchcontroller/versions/gal/player/1.21.11/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/1.21.11/PlayerHandleImpl.kt
+index 7d32066..00516cf 100644
+--- a/touchcontroller/versions/gal/player/1.21.11/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/1.21.11/PlayerHandleImpl.kt
+@@ -11,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
+ import net.minecraft.world.entity.EquipmentSlot
+ import net.minecraft.world.entity.player.Inventory
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v1_21_11.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v1_21_11.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -40,6 +41,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             inner.drop(true)
+diff --git a/touchcontroller/versions/gal/player/26.1/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/26.1/PlayerHandleImpl.kt
+index f3327f4..2eb8eb6 100644
+--- a/touchcontroller/versions/gal/player/26.1/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/26.1/PlayerHandleImpl.kt
+@@ -11,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
+ import net.minecraft.world.entity.EquipmentSlot
+ import net.minecraft.world.entity.player.Inventory
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v26_1.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v26_1.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -40,6 +41,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             inner.drop(true)
+diff --git a/touchcontroller/versions/gal/player/26.2/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/26.2/PlayerHandleImpl.kt
+index 20be422..847132d 100644
+--- a/touchcontroller/versions/gal/player/26.2/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/26.2/PlayerHandleImpl.kt
+@@ -11,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
+ import net.minecraft.world.entity.EquipmentSlot
+ import net.minecraft.world.entity.player.Inventory
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v26_2.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v26_2.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -40,6 +41,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             inner.drop(true)
+diff --git a/touchcontroller/versions/gal/player/26.3/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/26.3/PlayerHandleImpl.kt
+index 59806f6..4ee4b2b 100644
+--- a/touchcontroller/versions/gal/player/26.3/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/26.3/PlayerHandleImpl.kt
+@@ -11,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
+ import net.minecraft.world.entity.EquipmentSlot
+ import net.minecraft.world.entity.player.Inventory
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v26_3.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v26_3.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -40,6 +41,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             client.gameMode?.dropItem(inner, true)
+diff --git a/touchcontroller/versions/gal/player/26.4/PlayerHandleImpl.kt b/touchcontroller/versions/gal/player/26.4/PlayerHandleImpl.kt
+index 44c2400..7bd92b8 100644
+--- a/touchcontroller/versions/gal/player/26.4/PlayerHandleImpl.kt
++++ b/touchcontroller/versions/gal/player/26.4/PlayerHandleImpl.kt
+@@ -11,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer
+ import net.minecraft.world.InteractionHand
+ import net.minecraft.world.entity.EquipmentSlot
+ import net.minecraft.world.entity.player.Inventory
++import net.minecraft.world.item.BlockItem
+ import top.fifthlight.combine.backend.minecraft.item.v26_4.ItemStackImpl
+ import top.fifthlight.combine.backend.minecraft.item.v26_4.toCombine
+ import top.fifthlight.combine.item.data.ItemStack
+@@ -40,6 +41,12 @@ class PlayerHandleImpl(override val inner: LocalPlayer) : PlayerHandle {
+         inner.turn(deltaYaw / 0.15, deltaPitch / 0.15)
+     }
+ 
++    override fun swingUnlessPlacing() {
++        if (inner.mainHandItem.item !is BlockItem) {
++            inner.swing(InteractionHand.MAIN_HAND)
++        }
++    }
++
+     override fun dropSlot(index: Int) {
+         if (index == currentSelectedSlot) {
+             client.gameMode?.dropItem(inner, true)

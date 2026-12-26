@@ -1,0 +1,80 @@
+name: Build patched TouchController
+
+# TouchController (LGPL-3.0-or-later) at a fixed commit plus touchcontroller/pocketcube.patch
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    paths:
+      - 'touchcontroller/**'
+      - '.github/workflows/touchcontroller.yml'
+
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout launcher
+        uses: actions/checkout@v6
+        with:
+          path: launcher
+
+      - name: Restore built mods
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: mods
+          key: touchcontroller-${{ hashFiles('launcher/touchcontroller/**', 'launcher/.github/workflows/touchcontroller.yml') }}
+
+      - name: Checkout TouchController
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: TouchController/TouchController
+          ref: 90b1507962c63e90897898d73714c3b555292d7a
+          fetch-depth: 0
+          path: tc
+
+      - name: Apply patch
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: tc
+        run: git apply ../launcher/touchcontroller/pocketcube.patch
+
+      - name: Set up JDK 21
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v5
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Setup Android SDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - name: Setup Android NDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: nttld/setup-ndk@ed92fe6cadad69be94a966a7ee3271275e62f779 # v1.6.0
+        with:
+          ndk-version: r28b
+
+      - name: Setup Bazel
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: bazel-contrib/setup-bazel@8cb04a772ab4c1eb984e9c1b493a182e96c5e425 # 0.19.0
+        with:
+          repository-cache: tc/MODULE.bazel.lock
+
+      - name: Build
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: tc
+        run: |
+          bazel build --verbose_failures --config=opt //touchcontroller/fabric //touchcontroller/neoforge //touchcontroller/forge
+          mkdir -p ../mods
+          for loader in fabric neoforge forge; do
+            cp -L "bazel-bin/touchcontroller/$loader/$loader.jar" "../mods/TouchController-0.3.2+$loader.jar"
+          done
+
+      - name: Upload mods
+        uses: actions/upload-artifact@v7
+        with:
+          name: touchcontroller-mods
+          path: mods/*.jar
+          if-no-files-found: error
