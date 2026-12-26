@@ -49,6 +49,8 @@ import com.movtery.zalithlauncher.game.download.game.optifine.CantFetchingOptiFi
 import com.movtery.zalithlauncher.game.download.game.optifine.OptiFineForge17IncompatibleException
 import com.movtery.zalithlauncher.game.download.jvm_server.JvmCrashException
 import com.movtery.zalithlauncher.game.download.jvm_server.isProcessStartRefused
+import com.movtery.zalithlauncher.game.path.getGameHome
+import com.movtery.zalithlauncher.game.support.touch_controller.installTouchController
 import com.movtery.zalithlauncher.game.version.download.DownloadFailedException
 import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.notification.NotificationManager
@@ -71,6 +73,7 @@ import com.movtery.zalithlauncher.ui.screens.onBack
 import com.movtery.zalithlauncher.ui.screens.rememberTransitionSpec
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.network.isUsingMobileData
+import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
 import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import com.movtery.zalithlauncher.viewmodel.sendKeepScreen
 import io.ktor.client.plugins.HttpRequestTimeoutException
@@ -118,6 +121,7 @@ private class GameDownloadViewModel: ViewModel() {
     fun install(
         context: Context,
         info: GameDownloadInfo,
+        submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
         onStart: () -> Unit = {},
         onStop: () -> Unit = {},
     ) {
@@ -127,6 +131,9 @@ private class GameDownloadViewModel: ViewModel() {
                 onInstalled = { version ->
                     installer = null
                     VersionsManager.refresh("[DownloadGame] GameInstaller.onInstalled", version)
+                    VersionsManager.loadVersion(getGameHome(), version)?.let { installed ->
+                        installTouchController(installed, submitError)
+                    }
                     installOperation = GameInstallOperation.Success
                     refreshVersionNameCheck()
                     onStop()
@@ -180,7 +187,8 @@ fun DownloadGameScreen(
     downloadScreenKey: TitledNavKey?,
     downloadGameScreenKey: TitledNavKey?,
     onCurrentKeyChange: (TitledNavKey?) -> Unit,
-    eventViewModel: EventViewModel
+    eventViewModel: EventViewModel,
+    submitError: (ErrorViewModel.ThrowableMessage) -> Unit
 ) {
     val viewModel: GameDownloadViewModel = rememberGameDownloadViewModel(key)
 
@@ -199,6 +207,7 @@ fun DownloadGameScreen(
             viewModel.install(
                 context = context,
                 info = info,
+                submitError = submitError,
                 onStart = {
                     eventViewModel.sendKeepScreen(true)
                 },
@@ -268,6 +277,7 @@ fun DownloadGameScreen(
                                 viewModel.install(
                                     context = context,
                                     info = info,
+                                    submitError = submitError,
                                     onStart = {
                                         eventViewModel.sendKeepScreen(true)
                                     },

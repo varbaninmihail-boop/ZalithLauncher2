@@ -166,7 +166,7 @@ object ControlSettings : SettingsRegistry() {
     /**
      * 手势控制
      */
-    val gestureControl = boolSetting("gestureControl", false)
+    val gestureControl = boolSetting("gestureControl", true)
 
     /**
      * 手势控制点击时触发的鼠标按钮

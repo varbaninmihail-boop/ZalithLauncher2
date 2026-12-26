@@ -125,6 +125,8 @@
     <string name="sort_by_last_modified">Sort by Last Modified</string>
     <!-- Option in the sort menu of manager screens -->
     <string name="sort_by_last_played">Sort by Last Played</string>
+    <!-- Card on the home screen of this fork; %s is the launcher name -->
+    <string name="unofficial_version_notice">%s is an Unofficial Modified Version based on Zalith Launcher 2. Please do not report its bugs to the original developers.</string>
     <!-- Warning card shown on the home screen in test builds; %s is the launcher name -->
     <string name="launcher_version_debug_warning">You are using a test version of %s! This version may be unstable and is primarily intended for feature testing and early access. It is not recommended for long-term use! If you encounter any issues during testing, please report them to us via GitHub and we will address them as soon as possible.</string>
     <!-- Caption on the test build warning card explaining it cannot be dismissed -->

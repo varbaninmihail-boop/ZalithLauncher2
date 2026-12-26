@@ -1045,6 +1045,9 @@ private fun MouseControlLayout(
             )
     ) {
 
+        // TouchController handles taps itself, launcher gestures would duplicate them
+        fun gesturesEnabled() = !isTouchProxyEnabled && ControlSettings.gestureControl.flow.value
+
         val capturedSpeedFactor = ControlSettings.mouseCaptureSensitivity.state / 100f
         val capturedTapMouseAction = ControlSettings.gestureTapMouseAction.state.toAction()
         val capturedLongPressMouseAction = ControlSettings.gestureLongPressMouseAction.state.toAction()
@@ -1061,7 +1064,7 @@ private fun MouseControlLayout(
                 CallbackBridge.putMouseEventWithCoords(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT.toInt(), gamePosition.x, gamePosition.y)
             },
             onCapturedTap = {
-                if (ControlSettings.gestureControl.flow.value) {
+                if (gesturesEnabled()) {
                     CallbackBridge.putMouseEvent(capturedTapMouseAction)
                 }
             },
@@ -1072,12 +1075,12 @@ private fun MouseControlLayout(
                 CallbackBridge.putMouseEvent(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT.toInt(), false)
             },
             onCapturedLongPress = {
-                if (ControlSettings.gestureControl.flow.value) {
+                if (gesturesEnabled()) {
                     CallbackBridge.putMouseEvent(capturedLongPressMouseAction, true)
                 }
             },
             onCapturedLongPressEnd = {
-                if (ControlSettings.gestureControl.flow.value) {
+                if (gesturesEnabled()) {
                     CallbackBridge.putMouseEvent(capturedLongPressMouseAction, false)
                 }
             },
@@ -1101,7 +1104,7 @@ private fun MouseControlLayout(
             isMoveOnlyPointer = isMoveOnlyPointer,
             onOccupiedPointer = onOccupiedPointer,
             onReleasePointer = onReleasePointer,
-            enableScrollGesture = ControlSettings.gestureControl.state,
+            enableScrollGesture = !isTouchProxyEnabled && ControlSettings.gestureControl.state,
             onScrollGesture = { scroll ->
                 CallbackBridge.sendScroll(scroll.x.toDouble(), scroll.y.toDouble())
             }

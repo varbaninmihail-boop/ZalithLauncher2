@@ -40,6 +40,7 @@
     <string name="generic_got_it">Понял</string>
     <string name="generic_file_name">Имя файла: %s</string>
     <string name="generic_file_size">Размер файла: %s</string>
+    <string name="unofficial_version_notice">%s — неофициальная модифицированная версия (Unofficial Modified Version) на основе Zalith Launcher 2. Не сообщайте об её ошибках авторам оригинала.</string>
     <!-- Launcher Version -->
     <string name="launcher_version_debug_warning">Вы используете тестовую версию %s! Эта версия может быть нестабильной и предназначена в первую очередь для тестирования функций и раннего доступа. Не рекомендуется для основного использования! Если вы столкнулись с проблемами во время тестирования, пожалуйста, сообщите о них через GitHub, и мы устраним их как можно скорее.</string>
     <string name="launcher_version_debug_warning_cant_close">Это предупреждение нельзя закрыть</string>

@@ -1,0 +1,454 @@
+{
+  "info": {
+    "name": {
+      "default": "Бедрок + TouchController",
+      "matchQueue": []
+    },
+    "author": {
+      "default": "PocketCube",
+      "matchQueue": []
+    },
+    "description": {
+      "default": "Для версии с модом TouchController: крестовину рисует сам мод",
+      "matchQueue": []
+    },
+    "versionCode": 2,
+    "versionName": "2.0"
+  },
+  "layers": [
+    {
+      "name": "Плюс",
+      "uuid": "f13a51749b37",
+      "hide": false,
+      "hideWhenMouse": true,
+      "hideWhenGamepad": true,
+      "visibilityType": "always",
+      "normalButtons": [
+        {
+          "text": {
+            "default": "+",
+            "matchQueue": []
+          },
+          "uuid": "e89b1ebaa73154c5d1",
+          "position": {
+            "x": 9854,
+            "y": 225
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 1100,
+            "heightPercentage": 1100,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "2a7e3d1ad48f",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "switch_layer",
+              "key": "c97215032992"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        }
+      ],
+      "textBoxes": [],
+      "joystickButtons": []
+    },
+    {
+      "name": "Ещё",
+      "uuid": "c97215032992",
+      "hide": true,
+      "hideWhenMouse": true,
+      "hideWhenGamepad": true,
+      "visibilityType": "always",
+      "normalButtons": [
+        {
+          "text": {
+            "default": "Клава",
+            "matchQueue": []
+          },
+          "uuid": "01e8181249d02227d5",
+          "position": {
+            "x": 9848,
+            "y": 1685
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 877,
+            "heightPercentage": 1100,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "launcher_event",
+              "key": "launcher.event.switch_ime"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "Игроки",
+            "matchQueue": []
+          },
+          "uuid": "616a3243ca15518626",
+          "position": {
+            "x": 8831,
+            "y": 1685
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 923,
+            "heightPercentage": 1100,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_TAB"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "Камера",
+            "matchQueue": []
+          },
+          "uuid": "40be7ad7d462fd9bd6",
+          "position": {
+            "x": 7763,
+            "y": 1685
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 923,
+            "heightPercentage": 1100,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_F5"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "F3",
+            "matchQueue": []
+          },
+          "uuid": "73888c439fa0efdd35",
+          "position": {
+            "x": 6824,
+            "y": 1685
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 554,
+            "heightPercentage": 1100,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_F3"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        }
+      ],
+      "textBoxes": [],
+      "joystickButtons": []
+    },
+    {
+      "name": "Меню",
+      "uuid": "59ee52c1fc80",
+      "hide": false,
+      "hideWhenMouse": true,
+      "hideWhenGamepad": true,
+      "visibilityType": "in_menu",
+      "normalButtons": [
+        {
+          "text": {
+            "default": "Шифт",
+            "matchQueue": []
+          },
+          "uuid": "713cf66c3a67bc4d6e",
+          "position": {
+            "x": 150,
+            "y": 9639
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 1700,
+            "heightPercentage": 1700,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_LEFT_SHIFT"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "ПКМ",
+            "matchQueue": []
+          },
+          "uuid": "479383ad4affd08a65",
+          "position": {
+            "x": 9850,
+            "y": 9639
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 1700,
+            "heightPercentage": 1700,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "launcher_event",
+              "key": "GLFW_MOUSE_BUTTON_RIGHT"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        }
+      ],
+      "textBoxes": [],
+      "joystickButtons": []
+    }
+  ],
+  "styles": [
+    {
+      "name": "arrow",
+      "uuid": "2a7e3d1ad48f",
+      "animateSwap": false,
+      "commonStyle": false,
+      "lightStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 2576388240,
+        "pressedBackgroundColor": 3436237008,
+        "contentColor": 3861917744,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 2572177488,
+        "pressedBorderColor": 3426762816,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "fontSize": 28,
+        "pressedFontSize": 28
+      },
+      "darkStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 2576388240,
+        "pressedBackgroundColor": 3436237008,
+        "contentColor": 3861917744,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 2572177488,
+        "pressedBorderColor": 3426762816,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "fontSize": 28,
+        "pressedFontSize": 28
+      }
+    },
+    {
+      "name": "text",
+      "uuid": "cd426a7a0161",
+      "animateSwap": false,
+      "commonStyle": false,
+      "lightStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 2576388240,
+        "pressedBackgroundColor": 3436237008,
+        "contentColor": 4280295456,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 2572177488,
+        "pressedBorderColor": 3426762816,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        }
+      },
+      "darkStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 2576388240,
+        "pressedBackgroundColor": 3436237008,
+        "contentColor": 4280295456,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 2572177488,
+        "pressedBorderColor": 3426762816,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        }
+      }
+    },
+    {
+      "name": "corner",
+      "uuid": "4baca15d6092",
+      "animateSwap": false,
+      "commonStyle": false,
+      "lightStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 0,
+        "pressedBackgroundColor": 3436237008,
+        "contentColor": 0,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 0,
+        "pressedBorderColor": 3426762816,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "fontSize": 28,
+        "pressedFontSize": 28
+      },
+      "darkStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 0,
+        "pressedBackgroundColor": 3436237008,
+        "contentColor": 0,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 0,
+        "pressedBorderColor": 3426762816,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "fontSize": 28,
+        "pressedFontSize": 28
+      }
+    }
+  ],
+  "joystickStyles": [],
+  "editorVersion": 12
+}

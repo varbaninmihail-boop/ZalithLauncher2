@@ -28,6 +28,7 @@ import com.google.gson.JsonObject
 import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.context.GlobalContext
+import com.movtery.zalithlauncher.game.control.TOUCH_CONTROLLER_LAYOUT
 import com.movtery.zalithlauncher.game.launch.LogName
 import com.movtery.zalithlauncher.game.path.getVersionsHome
 import com.movtery.zalithlauncher.game.renderer.SimpleRendererInfo
@@ -238,7 +239,7 @@ class Version(
     fun getGraphicsApi(): GraphicsApi = versionConfig.graphicsApi ?: RendererSettings.graphicsApi.getValue()
 
     fun getControlPath(): File? = versionConfig.control
-        .getValueOrDefault(ControlSettings.controlLayout.getValue())
+        .getValueOrDefault(if (enableTouchProxy) TOUCH_CONTROLLER_LAYOUT else ControlSettings.controlLayout.getValue())
         .takeIf { it.isNotEmpty() }
         ?.let { fileName -> File(PathManager.DIR_CONTROL_LAYOUTS, fileName) }
 

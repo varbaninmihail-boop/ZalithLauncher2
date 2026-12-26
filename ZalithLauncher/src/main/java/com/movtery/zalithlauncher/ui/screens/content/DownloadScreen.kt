@@ -253,7 +253,8 @@ private fun NavigationUI(
                         onCurrentKeyChange = { newKey ->
                             backScreenViewModel.downloadGameScreen.currentKey = newKey
                         },
-                        eventViewModel = eventViewModel
+                        eventViewModel = eventViewModel,
+                        submitError = submitError
                     )
                 }
                 entry<NestedNavKey.DownloadModPack> { key ->

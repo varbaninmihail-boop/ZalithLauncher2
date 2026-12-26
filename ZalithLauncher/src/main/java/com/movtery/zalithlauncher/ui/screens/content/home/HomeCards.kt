@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.movtery.cardgrid.model.CardLimits
 import com.movtery.cardgrid.model.CardType
-import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
@@ -96,16 +95,12 @@ object HomeCards {
     val userCardTypes: List<CardType> = listOf(versionCardType, serverCardType)
 
     /** 系统卡片（不可变更） */
-    fun systemCards(): List<SystemCard> = buildList {
-        if (BuildConfig.DEBUG) {
-            add(debugWarningCard())
-        }
-    }
+    fun systemCards(): List<SystemCard> = listOf(unofficialVersionCard())
 
     /**
-     * debug版本关不掉的警告，防止有人把测试版当正式版用 XD
+     * Required by the additional GPLv3 section 7 terms in README: modified versions must be marked as unofficial
      */
-    private fun debugWarningCard() = SystemCard(id = "system_debug_warning") {
+    private fun unofficialVersionCard() = SystemCard(id = "system_unofficial_version") {
         BackgroundCard(
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.extraLarge
@@ -119,7 +114,7 @@ object HomeCards {
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = stringResource(R.string.launcher_version_debug_warning, BuildKeys.LAUNCHER_NAME),
+                    text = stringResource(R.string.unofficial_version_notice, BuildKeys.LAUNCHER_NAME),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(

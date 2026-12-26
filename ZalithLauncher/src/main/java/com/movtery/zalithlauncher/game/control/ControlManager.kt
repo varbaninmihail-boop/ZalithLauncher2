@@ -46,6 +46,9 @@ import java.io.InputStream
 
 private const val TAG = "ControlManager"
 
+/** Layout without its own D-pad, used when the TouchController mod draws the controls */
+const val TOUCH_CONTROLLER_LAYOUT = "touch_controller_layout.json"
+
 /**
  * 控制布局管理者
  */
@@ -156,6 +159,11 @@ object ControlManager {
         try {
             val file = getNewRandomFile()
             context.copyAssetFile(fileName = "default_layout.json", output = file, overwrite = false)
+            context.copyAssetFile(
+                fileName = TOUCH_CONTROLLER_LAYOUT,
+                output = File(PathManager.DIR_CONTROL_LAYOUTS, TOUCH_CONTROLLER_LAYOUT),
+                overwrite = false
+            )
         } catch (e: Exception) {
             Logger.warning(TAG, "Failed to unpack default control layout", e)
         }
