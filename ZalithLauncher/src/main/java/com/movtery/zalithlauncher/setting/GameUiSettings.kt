@@ -72,7 +72,7 @@ object GameUiSettings : SettingsRegistry() {
     /**
      * 快捷栏双击与副手交换物品
      */
-    val hotbarDoubleClick = boolSetting("hotbarDoubleClick", true)
+    val hotbarDoubleClick = boolSetting("hotbarDoubleClick", false)
 
     /**
      * 快捷栏长按丢弃所选物品
@@ -82,7 +82,7 @@ object GameUiSettings : SettingsRegistry() {
     /**
      * 快捷栏长按快捷栏触发延迟
      */
-    val hotbarLongClickDelay = intSetting("hotbarLongClickDelay", 300, 100..1000)
+    val hotbarLongClickDelay = intSetting("hotbarLongClickDelay", 1000, 100..1000)
 
     /**
      * 游戏内控制布局的整体不透明度

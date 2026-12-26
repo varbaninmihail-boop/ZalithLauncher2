@@ -43,6 +43,8 @@ fun lwjglEvent(
 
 /** 切换输入法 */
 const val LAUNCHER_EVENT_SWITCH_IME = "launcher.event.switch_ime"
+/** Opens the keyboard and lifts the picture above it, put next to the key that opens the chat */
+const val LAUNCHER_EVENT_CHAT_INPUT = "launcher.event.chat_input"
 /** 切换菜单 */
 const val LAUNCHER_EVENT_SWITCH_MENU = "launcher.event.switch_menu"
 /** 控制虚拟鼠标滚轮上-长按一直触发 */

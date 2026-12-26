@@ -64,6 +64,7 @@ typealias CursorMode = Int
  * @param onCapturedTap             抓取模式点击回调，参数是触摸点在控件内的绝对坐标
  * @param onLongPress               长按开始回调
  * @param onLongPressEnd            长按结束回调
+ * @param onHold                    点击模式下手指按住不动的回调
  * @param onCapturedLongPress       抓取模式长按开始回调
  * @param onCapturedLongPressEnd    抓取模式长按结束回调
  * @param onPointerMove             指针移动回调，参数在 SLIDE 模式下是指针位置，CLICK 模式下是手指当前位置
@@ -96,6 +97,7 @@ fun SwitchableMouseLayout(
     onCapturedTap: (Offset) -> Unit = {},
     onLongPress: () -> Unit = {},
     onLongPressEnd: () -> Unit = {},
+    onHold: () -> Unit = {},
     onCapturedLongPress: () -> Unit = {},
     onCapturedLongPressEnd: () -> Unit = {},
     onPointerMove: (Offset) -> Unit = {},
@@ -297,6 +299,7 @@ fun SwitchableMouseLayout(
                     }
                 }
             },
+            onHold = onHold,
             onPointerMove = { offset, isMoveOnly ->
                 when (cursorMode) {
                     CURSOR_DISABLED -> {

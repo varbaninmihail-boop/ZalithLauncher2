@@ -101,7 +101,7 @@ object ControlSettings : SettingsRegistry() {
     /**
      * 虚拟鼠标控制模式
      */
-    val mouseControlMode = enumSetting("mouseControlMode", MouseControlMode.SLIDE)
+    val mouseControlMode = enumSetting("mouseControlMode", MouseControlMode.CLICK)
 
     /**
      * 阻止半屏触摸虚拟鼠标

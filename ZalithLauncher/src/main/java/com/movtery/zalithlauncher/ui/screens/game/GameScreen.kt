@@ -26,7 +26,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -46,8 +48,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -94,6 +98,7 @@ import com.movtery.zalithlauncher.ui.components.LittleTextLabel
 import com.movtery.zalithlauncher.ui.components.MenuState
 import com.movtery.zalithlauncher.ui.components.rememberBoxSize
 import com.movtery.zalithlauncher.ui.control.MinecraftHotbar
+import com.movtery.zalithlauncher.ui.control.event.LAUNCHER_EVENT_CHAT_INPUT
 import com.movtery.zalithlauncher.ui.control.event.launcherEvent
 import com.movtery.zalithlauncher.ui.control.event.lwjglEvent
 import com.movtery.zalithlauncher.ui.control.gamepad.GamepadKeyListener
@@ -283,6 +288,9 @@ private class GameViewModel(
     val mouseScrollUpEvent = MouseScrollEvent(viewModelScope, 1.0)
     val mouseScrollDownEvent = MouseScrollEvent(viewModelScope, -1.0)
 
+    /** The chat was opened together with the keyboard, the picture is lifted until the chat closes */
+    var chatInput by mutableStateOf(false)
+
     /** 游戏内消息发送器 */
     val gameTextSender = GameTextSender(viewModelScope)
 
@@ -303,6 +311,13 @@ private class GameViewModel(
                 )
             }
             ClickEvent.Type.LauncherEvent -> {
+                if (key == LAUNCHER_EVENT_CHAT_INPUT) {
+                    if (pressed) {
+                        chatInput = true
+                        onChangeTextInputMode(TextInputMode.ENABLE)
+                    }
+                    return
+                }
                 launcherEvent(
                     eventKey = key,
                     isPressed = pressed,
@@ -600,6 +615,10 @@ fun GameScreen(
         getUserName = getAccountName
     )
 
+    LaunchedEffect(isGrabbing) {
+        if (isGrabbing) viewModel.chatInput = false
+    }
+
     LaunchedEffect(viewModel.isEditingLayout, viewModel.gameMenuState) {
         //向VMActivity同步状态，编辑控制布局或打开游戏菜单时，不会继续处理按键事件
         val allowKeyHandle = !viewModel.isEditingLayout && viewModel.gameMenuState != MenuState.SHOW
@@ -640,6 +659,13 @@ fun GameScreen(
         modifier = Modifier.fillMaxSize()
     ) {
         val screenSize = rememberBoxSize()
+
+        LaunchedEffect(viewModel.chatInput, screenSize) {
+            //The chat line is at the very bottom, so the whole keyboard height has to be cleared
+            onInputAreaRectUpdated(
+                if (viewModel.chatInput) IntRect(0, 0, screenSize.width, screenSize.height) else null
+            )
+        }
 
         if (!viewModel.isEditingLayout) {
             val displayLayoutState = rememberGameDisplayLayoutState(screenSize)
@@ -699,6 +725,7 @@ fun GameScreen(
                     displayLayoutState = displayLayoutState,
                     onInputAreaRectUpdated = onInputAreaRectUpdated,
                     textInputMode = textInputMode,
+                    isChatInput = viewModel.chatInput,
                     isMoveOnlyPointer = { viewModel.moveOnlyPointers.contains(it) },
                     onOccupiedPointer = { viewModel.occupiedPointers.add(it) },
                     onReleasePointer = {
@@ -712,7 +739,8 @@ fun GameScreen(
             }
 
             //物品栏触发层
-            MinecraftHotbar(
+            //TouchController has its own hotbar that matches the slots exactly
+            if (!isTouchProxyEnabled) MinecraftHotbar(
                 screenSize = screenSize,
                 rule = GameUiSettings.hotbarRule.state,
                 widthPercentage = GameUiSettings.hotbarWidth.state.hotbarPercentage(),
@@ -1022,6 +1050,7 @@ private fun MouseControlLayout(
     displayLayoutState: GameDisplayLayoutState,
     onInputAreaRectUpdated: (IntRect?) -> Unit,
     textInputMode: TextInputMode,
+    isChatInput: Boolean,
     isMoveOnlyPointer: (PointerId) -> Boolean,
     onOccupiedPointer: (PointerId) -> Unit,
     onReleasePointer: (PointerId) -> Unit,
@@ -1045,6 +1074,14 @@ private fun MouseControlLayout(
             )
     ) {
 
+        val imeInsets = WindowInsets.ime
+        val density = LocalDensity.current
+        // VMActivity lifts the picture by the keyboard height, touches have to follow it
+        fun mapToGame(position: Offset): Offset {
+            val lift = if (isChatInput) imeInsets.getBottom(density) else 0
+            return displayLayoutState.current.mapToGame(position + Offset(0f, lift.toFloat()))
+        }
+
         // TouchController handles taps itself, launcher gestures would duplicate them
         fun gesturesEnabled() = !isTouchProxyEnabled && ControlSettings.gestureControl.flow.value
 
@@ -1060,7 +1097,7 @@ private fun MouseControlLayout(
             onMouse = onMouseMoved,
             gamepadViewModel = gamepadViewModel,
             onTap = { position ->
-                val gamePosition = displayLayoutState.current.mapToGame(position)
+                val gamePosition = mapToGame(position)
                 CallbackBridge.putMouseEventWithCoords(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT.toInt(), gamePosition.x, gamePosition.y)
             },
             onCapturedTap = {
@@ -1074,6 +1111,10 @@ private fun MouseControlLayout(
             onLongPressEnd = {
                 CallbackBridge.putMouseEvent(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT.toInt(), false)
             },
+            onHold = {
+                //Bedrock-like: holding a slot takes half of the stack or puts a single item
+                CallbackBridge.putMouseEvent(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT.toInt())
+            },
             onCapturedLongPress = {
                 if (gesturesEnabled()) {
                     CallbackBridge.putMouseEvent(capturedLongPressMouseAction, true)
@@ -1085,7 +1126,7 @@ private fun MouseControlLayout(
                 }
             },
             onPointerMove = { pos ->
-                val gamePosition = displayLayoutState.current.mapToGame(pos)
+                val gamePosition = mapToGame(pos)
                 CallbackBridge.sendCursorPos(gamePosition.x, gamePosition.y)
             },
             onCapturedMove = { delta ->
@@ -1104,7 +1145,7 @@ private fun MouseControlLayout(
             isMoveOnlyPointer = isMoveOnlyPointer,
             onOccupiedPointer = onOccupiedPointer,
             onReleasePointer = onReleasePointer,
-            enableScrollGesture = !isTouchProxyEnabled && ControlSettings.gestureControl.state,
+            enableScrollGesture = ControlSettings.gestureControl.state && (!isTouchProxyEnabled || cursorMode != CURSOR_DISABLED),
             onScrollGesture = { scroll ->
                 CallbackBridge.sendScroll(scroll.x.toDouble(), scroll.y.toDouble())
             }

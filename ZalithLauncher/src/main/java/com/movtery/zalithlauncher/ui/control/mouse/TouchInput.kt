@@ -70,6 +70,7 @@ import kotlin.time.Duration.Companion.milliseconds
 private data class DragState(
     var isDragging: Boolean = false,
     var longPressTriggered: Boolean = false,
+    var holdTriggered: Boolean = false,
     val startPosition: Offset
 )
 
@@ -129,6 +130,7 @@ private val SCROLL_GESTURE_SCROLL_DISTANCE = 6.dp
  * @param onTap                     点击回调，参数是触摸点在控件内的绝对坐标
  * @param onLongPress               长按开始回调
  * @param onLongPressEnd            长按结束回调
+ * @param onHold                    CLICK mode: finger held still, replaces the tap; null keeps the plain tap
  * @param onPointerMove             指针移动回调，参数在 SLIDE 模式下是指针位置，CLICK 模式下是手指当前位置
  * @param onMouseMove               实体鼠标指针移动回调
  * @param onMouseScroll             实体鼠标指针滚轮滑动
@@ -155,6 +157,7 @@ fun TouchpadLayout(
     onTap: (Offset) -> Unit = {},
     onLongPress: () -> Unit = {},
     onLongPressEnd: () -> Unit = {},
+    onHold: (() -> Unit)? = null,
     onPointerMove: (Offset, isMoveOnly: Boolean) -> Unit = { _, _ -> },
     onMouseMove: (Offset) -> Unit = {},
     onMouseScroll: (Offset) -> Unit = {},
@@ -181,6 +184,7 @@ fun TouchpadLayout(
     val currentOnTap by rememberUpdatedState(onTap)
     val currentOnLongPress by rememberUpdatedState(onLongPress)
     val currentOnLongPressEnd by rememberUpdatedState(onLongPressEnd)
+    val currentOnHold by rememberUpdatedState(onHold)
     val currentOnPointerMove by rememberUpdatedState(onPointerMove)
     val currentEnableScrollGesture by rememberUpdatedState(enableScrollGesture)
     val currentOnScrollGesture by rememberUpdatedState(onScrollGesture)
@@ -298,6 +302,15 @@ fun TouchpadLayout(
                                             if (currentControlMode == MouseControlMode.CLICK) {
                                                 //点击模式下，如果触摸，无论如何都应该更新指针位置
                                                 currentOnPointerMove(change.position, false)
+                                                if (currentOnHold != null) {
+                                                    longPressJobs[pointerId] = launch {
+                                                        delay(currentLongPressTimeoutMillis.milliseconds)
+                                                        if (activePointer == pointerId) {
+                                                            dragStates[pointerId]?.holdTriggered = true
+                                                            currentOnHold?.invoke()
+                                                        }
+                                                    }
+                                                }
                                             }
                                         } else if (currentEnableScrollGesture && scrollGesturePointers.isEmpty() && !change.isConsumed) {
                                             //尝试与已按下的指针组成双指滑动滚动手势
@@ -391,12 +404,16 @@ fun TouchpadLayout(
                                                     }
 
                                                     MouseControlMode.CLICK -> {
-                                                        if (!dragState.longPressTriggered) {
+                                                        // A resting finger always jitters, so only a real drag presses the button
+                                                        val distance = (moveChange.position - dragState.startPosition).getDistance()
+                                                        if (!dragState.longPressTriggered && !dragState.holdTriggered && distance > viewConfiguration.touchSlop) {
                                                             dragState.longPressTriggered = true
                                                             longPressJobs.remove(pointerId)?.cancel()
                                                             currentOnLongPress()
                                                         }
-                                                        currentOnPointerMove(moveChange.position, false)
+                                                        if (dragState.longPressTriggered || dragState.holdTriggered) {
+                                                            currentOnPointerMove(moveChange.position, false)
+                                                        }
                                                     }
                                                 }
                                             }
@@ -441,7 +458,7 @@ fun TouchpadLayout(
                                             if (!isMoveOnly) {
                                                 if (dragState?.longPressTriggered == true) {
                                                     currentOnLongPressEnd()
-                                                } else {
+                                                } else if (dragState?.holdTriggered != true) {
                                                     when (currentControlMode) {
                                                         MouseControlMode.SLIDE -> {
                                                             if (currentEnableMouseClick && dragState?.isDragging != true) {

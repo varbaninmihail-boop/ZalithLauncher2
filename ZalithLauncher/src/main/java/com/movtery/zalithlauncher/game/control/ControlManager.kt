@@ -46,8 +46,11 @@ import java.io.InputStream
 
 private const val TAG = "ControlManager"
 
-/** Layout without its own D-pad, used when the TouchController mod draws the controls */
-const val TOUCH_CONTROLLER_LAYOUT = "touch_controller_layout.json"
+/**
+ * Layout without its own D-pad, used when the TouchController mod draws the controls.
+ * A changed layout gets a new number, so that an update adds it and leaves the edited old file alone.
+ */
+const val TOUCH_CONTROLLER_LAYOUT = "touch_controller_layout_3.json"
 
 /**
  * 控制布局管理者
@@ -84,8 +87,9 @@ object ControlManager {
                     file.isFile && file.exists() && file.extension.equals("json", true)
                 }
             if (files.isEmpty()) {
-                unpackDefaultControl(context)
+                unpackDefaultControl(context, "default_layout.json", getNewRandomFile())
             }
+            unpackDefaultControl(context, TOUCH_CONTROLLER_LAYOUT, File(PathManager.DIR_CONTROL_LAYOUTS, TOUCH_CONTROLLER_LAYOUT))
             refresh()
         }
     }
@@ -154,16 +158,12 @@ object ControlManager {
      * 解压默认控制布局
      */
     private suspend fun unpackDefaultControl(
-        context: Context
+        context: Context,
+        assetName: String,
+        file: File
     ) = withContext(Dispatchers.IO) {
         try {
-            val file = getNewRandomFile()
-            context.copyAssetFile(fileName = "default_layout.json", output = file, overwrite = false)
-            context.copyAssetFile(
-                fileName = TOUCH_CONTROLLER_LAYOUT,
-                output = File(PathManager.DIR_CONTROL_LAYOUTS, TOUCH_CONTROLLER_LAYOUT),
-                overwrite = false
-            )
+            context.copyAssetFile(fileName = assetName, output = file, overwrite = false)
         } catch (e: Exception) {
             Logger.warning(TAG, "Failed to unpack default control layout", e)
         }

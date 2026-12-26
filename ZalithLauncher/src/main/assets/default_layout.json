@@ -12,8 +12,8 @@
       "default": "Крестовина, прыжок справа. Включи управление жестами",
       "matchQueue": []
     },
-    "versionCode": 2,
-    "versionName": "2.0"
+    "versionCode": 3,
+    "versionName": "3.0"
   },
   "layers": [
     {
@@ -82,6 +82,46 @@
             {
               "type": "key",
               "key": "GLFW_KEY_T"
+            },
+            {
+              "type": "launcher_event",
+              "key": "launcher.event.chat_input"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "/",
+            "matchQueue": []
+          },
+          "uuid": "d57cbc796d28fd3a28",
+          "position": {
+            "x": 5932,
+            "y": 225
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 508,
+            "heightPercentage": 1100,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "in_game",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_SLASH"
+            },
+            {
+              "type": "launcher_event",
+              "key": "launcher.event.chat_input"
             }
           ],
           "isSwipple": false,
@@ -294,6 +334,182 @@
             {
               "type": "key",
               "key": "GLFW_KEY_S"
+            }
+          ],
+          "isSwipple": true,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "◣",
+            "matchQueue": []
+          },
+          "uuid": "31a848147fb9aa3fbe",
+          "position": {
+            "x": 247,
+            "y": 9602
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 674,
+            "heightPercentage": 1460,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "4baca15d6092",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_S"
+            },
+            {
+              "type": "key",
+              "key": "GLFW_KEY_A"
+            }
+          ],
+          "isSwipple": true,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "◢",
+            "matchQueue": []
+          },
+          "uuid": "e66c9becab15d61764",
+          "position": {
+            "x": 1732,
+            "y": 9602
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 674,
+            "heightPercentage": 1460,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "4baca15d6092",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_S"
+            },
+            {
+              "type": "key",
+              "key": "GLFW_KEY_D"
+            }
+          ],
+          "isSwipple": true,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": " ",
+            "matchQueue": []
+          },
+          "uuid": "4de40b85ed0ca428ca",
+          "position": {
+            "x": 247,
+            "y": 10000
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 674,
+            "heightPercentage": 340,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "4eb8ac797b4f",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_S"
+            },
+            {
+              "type": "key",
+              "key": "GLFW_KEY_A"
+            }
+          ],
+          "isSwipple": true,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "  ",
+            "matchQueue": []
+          },
+          "uuid": "edebc8efb050d666c8",
+          "position": {
+            "x": 990,
+            "y": 10000
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 674,
+            "heightPercentage": 340,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "4eb8ac797b4f",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_S"
+            }
+          ],
+          "isSwipple": true,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "   ",
+            "matchQueue": []
+          },
+          "uuid": "fbd0afaf1529214550",
+          "position": {
+            "x": 1732,
+            "y": 10000
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 674,
+            "heightPercentage": 340,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "4eb8ac797b4f",
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_S"
+            },
+            {
+              "type": "key",
+              "key": "GLFW_KEY_D"
             }
           ],
           "isSwipple": true,
@@ -918,6 +1134,60 @@
         },
         "fontSize": 28,
         "pressedFontSize": 28
+      }
+    },
+    {
+      "name": "edge",
+      "uuid": "4eb8ac797b4f",
+      "animateSwap": false,
+      "commonStyle": false,
+      "lightStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 0,
+        "pressedBackgroundColor": 0,
+        "contentColor": 0,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 0,
+        "pressedBorderColor": 0,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        }
+      },
+      "darkStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 0,
+        "pressedBackgroundColor": 0,
+        "contentColor": 0,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 0,
+        "pressedBorderColor": 0,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        }
       }
     }
   ],

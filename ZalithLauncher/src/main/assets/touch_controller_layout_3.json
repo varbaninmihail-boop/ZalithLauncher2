@@ -12,10 +12,58 @@
       "default": "Для версии с модом TouchController: крестовину рисует сам мод",
       "matchQueue": []
     },
-    "versionCode": 2,
-    "versionName": "2.0"
+    "versionCode": 3,
+    "versionName": "3.0"
   },
   "layers": [
+    {
+      "name": "Верх",
+      "uuid": "152c711ac159",
+      "hide": false,
+      "hideWhenMouse": true,
+      "hideWhenGamepad": true,
+      "visibilityType": "always",
+      "normalButtons": [
+        {
+          "text": {
+            "default": "/",
+            "matchQueue": []
+          },
+          "uuid": "d57cbc796d28fd3a28",
+          "position": {
+            "x": 5932,
+            "y": 225
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 508,
+            "heightPercentage": 1100,
+            "widthReference": "screen_width",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "cd426a7a0161",
+          "textAlignment": "Center",
+          "visibilityType": "in_game",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_SLASH"
+            },
+            {
+              "type": "launcher_event",
+              "key": "launcher.event.chat_input"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        }
+      ],
+      "textBoxes": [],
+      "joystickButtons": []
+    },
     {
       "name": "Плюс",
       "uuid": "f13a51749b37",
@@ -446,6 +494,60 @@
         },
         "fontSize": 28,
         "pressedFontSize": 28
+      }
+    },
+    {
+      "name": "edge",
+      "uuid": "4eb8ac797b4f",
+      "animateSwap": false,
+      "commonStyle": false,
+      "lightStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 0,
+        "pressedBackgroundColor": 0,
+        "contentColor": 0,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 0,
+        "pressedBorderColor": 0,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        }
+      },
+      "darkStyle": {
+        "alpha": 1.0,
+        "pressedAlpha": 1.0,
+        "backgroundColor": 0,
+        "pressedBackgroundColor": 0,
+        "contentColor": 0,
+        "pressedContentColor": 4280295456,
+        "borderWidth": 1,
+        "pressedBorderWidth": 1,
+        "borderColor": 0,
+        "pressedBorderColor": 0,
+        "borderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 0.0,
+          "topEnd": 0.0,
+          "bottomEnd": 0.0,
+          "bottomStart": 0.0
+        }
       }
     }
   ],
